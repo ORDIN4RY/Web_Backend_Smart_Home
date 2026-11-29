@@ -37,36 +37,14 @@ if _PROTO_PATH.exists():
         print(f"[cv.lbp_liveness] error loading {_PROTO_PATH}: {_err}")
 
 
-def _knn_chi2(mat: np.ndarray, vec: np.ndarray, k: int = 5) -> float:
-    """Rata-rata jarak Chi-Square ke k tetangga terdekat (lebih stabil dari 1-NN)."""
-    if mat.ndim == 1:
-        diff = (vec - mat) ** 2
-        denom = vec + mat + 1e-7
-        return float(0.5 * np.sum(diff / denom))
-    diff = (mat - vec) ** 2
-    denom = mat + vec + 1e-7
-    dists = 0.5 * np.sum(diff / denom, axis=1)
-    k_eff = min(k, len(dists))
-    if k_eff <= 1:
-        return float(np.min(dists))
-    return float(np.mean(np.partition(dists, k_eff - 1)[:k_eff]))
-
-
-def check_liveness(
-    face_bgr,
-    real_mat=None,
-    spoof_mat=None,
-    threshold: float = None,
-    margin: float = 0.045,
-    k: int = 5,
-) -> tuple:
+def check_liveness(face_bgr, real_mat=None, spoof_mat=None, threshold: float = None) -> tuple:
     """
     Jalankan tahapan Color-LBP Liveness secara berurutan (linear):
       1. Resize crop wajah ke 128×128
       2. Konversi BGR → YCrCb & HSV, ambil 4 kanal krominan (Cr, Cb, H, S)
       3. Hitung LBP 8-tetangga + histogram ternormalisasi (256 bins) per kanal → 1024-D
-      4. Hitung jarak Chi-Square k-NN (k=5) ke galeri Real dan galeri Spoof
-      5. Keputusan dengan margin toleransi: spoof hanya jika d_real > d_spoof + margin
+      4. Hitung jarak Chi-Square ke galeri Real dan galeri Spoof
+      5. Keputusan 1-NN Relatif: is_real = (d_real < d_spoof)
 
     Returns:
         (is_real, liveness_score, d_real, d_spoof)
@@ -113,21 +91,30 @@ def check_liveness(
 
     vec = np.concatenate(hists).astype(np.float32)  # 4 × 256 = 1024-D
 
-    # --- Tahap 3: Jarak Chi-Square k-NN ke galeri Real ---
+    # --- Tahap 3: Jarak Chi-Square ke galeri Real ---
     if real_mat is not None:
-        d_real = _knn_chi2(real_mat, vec, k=k)
+        if real_mat.ndim == 2:
+            diff_r = (real_mat - vec) ** 2
+            denom_r = real_mat + vec + 1e-7
+            d_real = float(np.min(0.5 * np.sum(diff_r / denom_r, axis=1)))
+        else:
+            diff_r = (vec - real_mat) ** 2
+            denom_r = vec + real_mat + 1e-7
+            d_real = float(0.5 * np.sum(diff_r / denom_r))
     else:
         d_real = 0.50
 
-    # --- Tahap 4: Jarak Chi-Square k-NN ke galeri Spoof ---
+    # --- Tahap 4: Jarak Chi-Square ke galeri Spoof ---
     if spoof_mat is not None and len(spoof_mat) > 0:
-        d_spoof = _knn_chi2(spoof_mat, vec, k=k)
+        diff_s = (spoof_mat - vec) ** 2
+        denom_s = spoof_mat + vec + 1e-7
+        d_spoof = float(np.min(0.5 * np.sum(diff_s / denom_s, axis=1)))
     else:
         d_spoof = 999.0
 
-    # --- Tahap 5: Keputusan Relatif dengan margin (cegah false-spoof di pencahayaan/wajah baru) ---
-    is_real = bool(d_real <= d_spoof + margin)
-    margin_ratio = (d_spoof + margin - d_real) / (d_spoof + d_real + 1e-7)
+    # --- Tahap 5: Keputusan 1-NN Relatif (d_real < d_spoof → REAL) ---
+    is_real = bool(d_real < d_spoof)
+    margin_ratio = (d_spoof - d_real) / (d_spoof + d_real + 1e-7)
     liveness_score = round(float(max(0.0, min(1.0, 0.5 + 0.5 * margin_ratio))), 3)
 
     return is_real, liveness_score, round(d_real, 4), round(d_spoof, 4)

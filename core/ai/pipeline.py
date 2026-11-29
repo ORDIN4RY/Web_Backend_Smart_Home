@@ -104,7 +104,7 @@ def recognize_frame_ai(
         ]
         if patch_crop.size > 0:
             is_real_clbp, clbp_score, chi2_live, *_ = check_liveness(
-                patch_crop, real_mat, spoof_mat, threshold=lbp_thresh, margin=0.06
+                patch_crop, real_mat, spoof_mat, threshold=lbp_thresh
             )
             if not is_real_clbp:
                 is_real = False

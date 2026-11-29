@@ -39,10 +39,12 @@ def lbp_same_as_engine(roi: np.ndarray) -> np.ndarray:
     gray = cv2.resize(roi, (100, 100))
     center = gray[1:-1, 1:-1]   # 98x98
     lbp = np.zeros_like(center, dtype=np.uint8)
+    # Konvensi bobot searah jarum jam mulai Kiri-Atas (TL) sebagai MSB:
+    # TL=128, T=64, TR=32, R=16, BR=8, B=4, BL=2, L=1
     shifts = [
-        (-1, -1, 0), (-1, 0, 1), (-1, 1, 2),
-        (0,  1,  3), (1,  1, 4), (1,  0, 5),
-        (1, -1,  6), (0, -1, 7)
+        (-1, -1, 7), (-1, 0, 6), (-1, 1, 5),
+        (0,  1,  4), (1,  1, 3), (1,  0, 2),
+        (1, -1,  1), (0, -1, 0)
     ]
     for dy, dx, bit in shifts:
         neighbor = gray[1+dy:99+dy, 1+dx:99+dx]
@@ -101,6 +103,9 @@ def main():
             continue
 
         folder_name = person_dir.name
+        if folder_name.lower() in {"print", "replay", "spoof", "unknown", "dataset_unknown"}:
+            print(f"[SKIP] {folder_name}: bukan folder identitas penghuni")
+            continue
         db_key = NAME_MAP.get(folder_name, folder_name)  # fallback: nama folder
 
         imgs = sorted(person_dir.glob("*.jpg")) + sorted(person_dir.glob("*.png"))
@@ -108,12 +113,14 @@ def main():
             print(f"[SKIP] {folder_name}: tidak ada file gambar")
             continue
 
-        print(f"[{folder_name}] → kunci DB: '{db_key}' | memproses {len(imgs)} foto...")
+        print(f"[{folder_name}] → kunci DB: '{db_key}' | memproses hingga {MAX_EXEMPLAR} foto valid dari {len(imgs)} file...")
 
         exemplars = []
         failed = []
 
-        for img_path in imgs[:MAX_EXEMPLAR]:
+        for img_path in imgs:
+            if len(exemplars) >= MAX_EXEMPLAR:
+                break
             vec = extract_lbp_from_file(img_path, haar)
             if vec is None:
                 failed.append(img_path.name)

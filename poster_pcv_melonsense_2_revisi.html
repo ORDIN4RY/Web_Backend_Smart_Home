@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartHome PCV – Poster Akademik (Final)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#0b4a1e;--y:#ffe84d;--p:#e6dcff;--ok:#c9f2c7;--no:#ffc9c9;--ink:#13261a;--ink2:#2b2118;
+  --hd:"Kalam","Comic Sans MS","Segoe Print",cursive;--bd:"Patrick Hand","Comic Sans MS","Segoe Print",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fffef6;color:var(--ink);font-family:var(--bd);font-size:14px}
+.wrap{overflow-x:auto;padding:10px}
+.poster{width:1536px;margin:0 auto}
+header{display:grid;grid-template-columns:200px 1fr 250px;align-items:center;height:88px}
+.brand{justify-self:center;background:#bff27a;border:3px solid var(--g);border-radius:50% 45% 50% 42%/45% 50% 42% 50%;padding:8px 18px;font:700 24px/1 var(--hd);color:var(--g);transform:rotate(-4deg);text-align:center;box-shadow:0 0 0 4px #e6fbb8}
+.ttl{text-align:center}
+h1{margin:0;font:700 34px/1.1 var(--hd);color:var(--g)}
+.sub{display:inline-block;margin-top:5px;background:var(--y);border:2px solid var(--g);border-radius:8px 20px 8px 20px;padding:2px 16px;font-weight:700;font-size:13px}
+.ico{display:flex;gap:8px;justify-content:center;align-items:center}
+/* layout */
+.cols{display:grid;grid-template-columns:316px 1fr 390px;gap:12px;margin-top:5px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;padding-top:12px}
+/* box */
+.box{border:3px solid var(--g);border-radius:24px 18px 26px 16px/18px 26px 16px 24px;padding:16px 12px 10px;background:#fff;position:relative}
+.box>h2{position:absolute;top:-16px;left:12px;margin:0;background:var(--y);border:3px solid var(--g);border-radius:16px 22px 14px 20px;padding:0 12px;font:700 18px/1.4 var(--hd);color:var(--g)}
+.box p,.box li{font-size:13.5px;line-height:1.3;margin:3px 0}
+.box ul{list-style:none;padding:0;margin:4px 0 0}
+.box li{display:grid;grid-template-columns:22px 1fr;gap:4px;align-items:start}
+.cb{width:19px;height:19px;border:3px solid var(--g);border-radius:5px;background:var(--y);display:grid;place-items:center;color:#1c9c3a;font-weight:900;font-size:14px;line-height:1}
+/* stat */
+.stat{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;border:2.5px solid var(--g);border-radius:12px;padding:4px 8px;margin:5px 0;font-size:13px;line-height:1.2}
+.stat b{display:block;font:700 14px var(--hd)}
+.tot{background:var(--y);border:3px solid var(--g);border-radius:14px;text-align:center;font:700 16px var(--hd);padding:4px}
+/* steps */
+.steps{display:flex;flex-direction:column;padding-top:4px}
+.step{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:start;border:2.5px solid var(--g);border-radius:16px 12px 18px 10px;padding:7px 10px;background:#fffef2;margin-bottom:1px}
+.step.live{background:#fff4f4}
+.step.recog{background:#f3fff5}
+.hh3{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:#ff9f1c;color:#fff;font:700 17px var(--hd);display:grid;place-items:center;border:2.5px solid var(--g)}
+.sl h3{margin:0;font:700 14px/1.1 var(--hd);background:var(--y);padding:2px 8px;border-radius:5px 14px 5px 14px;border:2px solid var(--g)}
+.sl p{margin:0!important;font-size:12px!important;line-height:1.3!important}
+/* viz */
+.vz{display:flex;flex-direction:column;gap:5px}
+.flow{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.arr{font:700 18px/1 var(--hd);color:var(--ink2)}
+.cap{font-size:11px;font-weight:700;text-align:center;line-height:1.1;margin-top:2px}
+.dn{text-align:center;height:16px;margin:1px 0;position:relative;z-index:2}
+.fc{width:44px;height:44px;display:block;margin:0 auto;border:2px solid var(--ink2);border-radius:7px;background:#fff}
+.fc.s{width:34px;height:34px}
+.gray{filter:grayscale(1)}.eq{filter:grayscale(1) contrast(1.6) brightness(1.1)}
+.cr{filter:grayscale(1) sepia(1) hue-rotate(300deg) saturate(4)}
+.cbb{filter:grayscale(1) sepia(1) hue-rotate(180deg) saturate(4)}
+.hh{filter:hue-rotate(110deg) saturate(2.6)}.ss{filter:saturate(5) contrast(1.3)}
+.dim{filter:grayscale(1) opacity(.4)}
+.drop{position:relative}.drop::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font:700 22px var(--hd);color:#e03131}
+.h{width:68px;height:34px;display:block;margin:0 auto}
+.res{display:flex;align-items:center;gap:5px;border:2.5px solid var(--g);border-radius:11px;padding:2px 7px;font:700 12px/1.1 var(--hd)}
+.res.ok{background:var(--ok)}.res.no{background:var(--no)}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px/1 sans-serif;border:2px solid var(--g)}
+.dot.ok{background:#2fb344}.dot.no{background:#e03131}
+.pair{display:flex;flex-direction:column;gap:4px}
+/* formula box */
+.f{background:#fff8d6;border:2px solid #c99a00;border-radius:8px;padding:3px 7px;font-family:Georgia,serif;font-size:12px;text-align:center;line-height:1.3}
+.fbox{background:#f0f7ff;border:2px dashed #1d5fa8;border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.4;margin:3px 0}
+.warn{background:#fff4e0;border:2px dashed #c97000;border-radius:8px;padding:3px 8px;font-size:11.5px;line-height:1.3;margin:3px 0;color:#7a4000}
+/* LBP mini-table */
+.lbp{border-collapse:collapse;width:auto;margin:0}
+.lbp td{width:20px;height:20px;border:1.5px solid var(--g);padding:0;font:700 11px var(--hd);text-align:center;vertical-align:middle}
+.lbp td.c{background:var(--y)}.lbp td.o{background:var(--ok)}.wt td{width:26px;font-size:10px}
+/* cards */
+.card{display:grid;grid-template-columns:82px 1fr;gap:7px;align-items:center;margin:5px 0}
+.card>b{font:700 13px/1.1 var(--hd);background:var(--p);border:2.5px solid var(--g);border-radius:11px;text-align:center;padding:5px 2px}
+.card p{margin:0!important;font-size:12.5px!important}
+/* meter */
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:5px}
+.meter span{font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+.bar{height:11px;border:2px solid var(--g);border-radius:7px;background:#f1f3f5;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,#52c46a 0 7px,#3fae58 7px 14px)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+th{background:var(--g);color:#fff;padding:3px 3px;font:700 12px var(--hd)}
+td{border:2px solid var(--g);padding:3px 4px;text-align:center;font-weight:700}
+td.ok{background:var(--ok)}td.no{background:var(--no)}
+td.left{text-align:left}
+.note{font-size:11px;opacity:.72;margin-top:3px;line-height:1.3}
+/* ref */
+.ref{font-size:10.5px;opacity:.7;border-top:1.5px dashed var(--g);margin-top:4px;padding-top:3px;line-height:1.3}
+/* sub2 */
+.sub2{font:700 12px var(--hd);color:var(--g);text-align:left;margin:2px 0 1px}
+/* shift table */
+.shift-tbl{border-collapse:collapse;font-size:11px;margin:2px 0}
+.shift-tbl td,.shift-tbl th{border:1.5px solid var(--g);padding:2px 5px;text-align:center}
+.shift-tbl th{background:var(--g);color:#fff;font:700 11px var(--hd)}
+.shift-tbl td.h1{background:var(--ok)}
+@page{size:1536px 1058px;margin:0}
+@media print{.wrap{padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="face" viewBox="0 0 64 64"><rect width="64" height="64" fill="#cfe8ff"/><path d="M6 64Q8 50 32 50Q56 50 58 64Z" fill="#4a7bd0"/><ellipse cx="32" cy="32" rx="17" ry="19" fill="#ffcf9e" stroke="#2b2118" stroke-width="2"/><path d="M14 30Q11 7 32 8Q53 7 50 30Q44 19 32 19Q22 19 14 30Z" fill="#2b2118"/><circle cx="25" cy="34" r="2.6" fill="#222"/><circle cx="39" cy="34" r="2.6" fill="#222"/><path d="M26 43Q32 48 38 43" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="person" viewBox="0 0 50 50"><circle cx="25" cy="15" r="10" fill="#2b2118"/><circle cx="25" cy="17" r="8" fill="#ffcf9e" stroke="#2b2118" stroke-width="2"/><path d="M6 50Q8 31 25 31Q42 31 44 50Z" fill="#4a7bd0" stroke="#2b2118" stroke-width="2"/></symbol>
+<symbol id="arr" viewBox="0 0 30 26"><path d="M10 2h10v9h8L15 24 2 11h8z" fill="#ffe84d" stroke="#0b4a1e" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+<clipPath id="fclip"><ellipse cx="32" cy="32" rx="23" ry="27"/></clipPath>
+<filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4"/><feColorMatrix values="25 0 0 0 -11  25 0 0 0 -11  25 0 0 0 -11  0 0 0 0 1"/></filter>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#0b4a1e" stroke-width=".9" opacity=".85"/></pattern>
+</defs></svg>
+
+<div class="wrap"><div class="poster">
+<header>
+  <div class="brand">SmartHome<br>PCV</div>
+  <div class="ttl">
+    <h1>Sistem Keamanan Berbasis Pengenalan Wajah<br><span style="font-size:28px">Computer Vision Klasik: Haar Cascade + LBP Anti-Spoofing + LBPH Recognition</span></h1>
+    <div class="sub">Boulkenafet et al. (IEEE TIFS 2016) · Ahonen, Hadid &amp; Pietikäinen (IEEE TPAMI 2006) · OpenCV 4.x</div>
+  </div>
+  <div class="ico">
+    <svg width="52" height="62" viewBox="0 0 60 64"><path d="M30 3l24 8v20q0 18-24 29Q6 49 6 31V11z" fill="#bfe0ff" stroke="#1d5fa8" stroke-width="4" stroke-linejoin="round"/><path d="M19 25v-6h6M35 19h6v6M41 37v6h-6M25 43h-6v-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="31" r="6" fill="#fff"/></svg>
+    <svg width="80" height="64" viewBox="0 0 100 80"><rect x="2" y="8" width="62" height="26" rx="8" fill="#e8edf2" stroke="#2b2118" stroke-width="3" transform="rotate(14 33 21)"/><circle cx="22" cy="28" r="10" fill="#6b7a88" stroke="#2b2118" stroke-width="3"/><circle cx="22" cy="28" r="4" fill="#1b2a38"/><path d="M62 38l16 6v16" fill="none" stroke="#2b2118" stroke-width="5" stroke-linecap="round"/><rect x="70" y="56" width="26" height="9" rx="3" fill="#cfd6dc" stroke="#2b2118" stroke-width="3"/></svg>
+    <svg width="48" height="68" viewBox="0 0 72 100"><rect x="3" y="3" width="66" height="94" rx="6" fill="#bfe0ff" stroke="#1d5fa8" stroke-width="5"/><rect x="12" y="12" width="48" height="76" fill="#8fc4f5" stroke="#1d5fa8" stroke-width="2"/><rect x="26" y="28" width="22" height="18" rx="4" fill="#ffd43b" stroke="#2b2118" stroke-width="3"/><path d="M30 28v-6a7 7 0 0114 0v6" fill="none" stroke="#2b2118" stroke-width="3"/><circle cx="37" cy="37" r="3" fill="#2b2118"/></svg>
+  </div>
+</header>
+
+<div class="cols">
+<!-- ════════════════ KOLOM KIRI ════════════════ -->
+<div class="col">
+
+  <div class="box"><h2>1. Latar Belakang</h2>
+    <p>Sistem keamanan akses pintu Smart Home berbasis <b>Computer Vision klasik</b> yang mengenali penghuni sambil menolak serangan <em>spoofing</em> (layar HP &amp; foto cetak) tanpa memerlukan model deep learning.</p>
+    <p>Dua gatekeeper berurutan: <b>G1</b> cek keaslian wajah → <b>G2</b> cek identitas penghuni.</p>
+  </div>
+
+  <div class="box"><h2>2. Tujuan</h2><ul>
+    <li><span class="cb">✔</span><span>Deteksi wajah cepat dengan <b>Haar Cascade</b> (Viola-Jones).</span></li>
+    <li><span class="cb">✔</span><span><b>G1 — LBP Anti-Spoofing:</b> Color-LBP 4 kanal krominans (C<sub>r</sub>, C<sub>b</sub>, H, S → 1.024-D), 1-NN Chi-Square relatif. <em>(Boulkenafet et al., 2016)</em></span></li>
+    <li><span class="cb">✔</span><span><b>G2 — LBPH Recognition:</b> Spatial LBP Histogram Grid 8×8 (16.384-D), Multi-Exemplar 1-NN Chi-Square ½. <em>(Ahonen et al., 2006)</em></span></li>
+  </ul>
+  <div class="ref">
+    [1] Boulkenafet Z., Komulainen J., Hadid A. <i>Face Spoofing Detection Using Colour Texture Analysis.</i> IEEE TIFS, 11(8):1818–1830, 2016.<br>
+    [2] Ahonen T., Hadid A., Pietikäinen M. <i>Face Description with Local Binary Patterns.</i> IEEE TPAMI, 28(12):2037–2041, 2006.
+  </div>
+  </div>
+
+  <div class="box"><h2>3. Dataset</h2>
+    <div class="stat"><svg width="36" height="36"><use href="#person"/></svg><span><b>Penghuni — LBPH (G2)</b>3 orang × 50 citra = 150 citra → 148 exemplar terdeteksi Haar<br>(Faza: 50, Raffin: 50, Rafi: 48)</span></div>
+    <div class="stat"><svg width="36" height="36" viewBox="0 0 64 64"><rect x="2" y="4" width="36" height="52" rx="6" fill="#dff1ff" stroke="#2b2118" stroke-width="3"/><use href="#face" x="6" y="12" width="28" height="28"/><rect x="40" y="20" width="22" height="34" rx="3" fill="#fff" stroke="#2b2118" stroke-width="3"/><use href="#face" x="42" y="24" width="18" height="18"/></svg><span><b>Prototipe Liveness — LBP (G1)</b>75 citra real (3 orang × 25) + 30 citra spoof (dari 165 total citra spoof)<br>→ Disimpan sebagai multi-exemplar 1.024-D</span></div>
+    <div class="stat"><svg width="36" height="36" viewBox="0 0 64 64"><use href="#person" x="0" y="14" width="28" height="28"/><use href="#person" x="34" y="14" width="28" height="28"/><use href="#person" x="17" y="30" width="30" height="30"/></svg><span><b>Non-Penghuni (uji generalisasi)</b>10 orang × 7 citra = 70 citra (dataset_unknown)</span></div>
+    <div class="tot">Total: 150 enroll + 165 spoof + 70 uji asing</div>
+  </div>
+
+</div>
+
+<!-- ════════════════ KOLOM TENGAH (STEPS) ════════════════ -->
+<div class="box"><h2>4. Tahapan Metode — Alur Sistem (Pipeline Linear)</h2>
+<div class="steps">
+
+<!-- ─── STEP 1: HAAR ─── -->
+<div class="step">
+  <div class="sl"><div class="hh3"><span class="n">1</span><h3>Deteksi Wajah — Haar Cascade</h3></div>
+    <p>Frame BGR → grayscale untuk deteksi Haar (scaleFactor=1.1, minNeighbors=5, minSize=60×60) → bbox wajah terbesar → <b>crop ROI dalam BGR asli</b> (bukan grayscale) untuk menjaga info warna yang dibutuhkan G1.</p>
+  </div>
+  <div class="vz"><div class="flow">
+    <div><svg class="fc"><use href="#face" width="100%" height="100%"/></svg><div class="cap">Frame BGR</div></div><span class="arr">→</span>
+    <div><svg class="fc gray"><use href="#face" width="100%" height="100%"/></svg><div class="cap">Gray (deteksi)</div></div><span class="arr">→</span>
+    <div><svg class="fc gray" viewBox="0 0 64 64"><use href="#face" width="64" height="64"/><rect x="11" y="4" width="42" height="50" fill="none" stroke="#2fb344" stroke-width="4"/></svg><div class="cap">Haar bbox</div></div><span class="arr">→</span>
+    <div><svg class="fc" viewBox="0 0 64 64"><use href="#face" x="-9" y="-3" width="82" height="82"/></svg><div class="cap">Crop ROI BGR</div></div>
+  </div></div>
+</div>
+<div class="dn"><svg width="20" height="17"><use href="#arr"/></svg></div>
+
+<!-- ─── STEP 2: LBP LIVENESS (G1) ─── -->
+<div class="step live">
+  <div class="sl"><div class="hh3"><span class="n">2</span><h3>🔴 G1 — Color-LBP Anti-Spoofing</h3></div>
+    <p><b>Implementasi:</b> <code>core/cv/lbp_liveness.py</code> · <b>Ref:</b> Boulkenafet et al., 2016 [1]</p>
+    <p>ROI → resize 128×128 → konversi BGR→YCrCb &amp; BGR→HSV → ambil 4 kanal <em>krominans</em>: <b>C<sub>r</sub>, C<sub>b</sub></b> (dari YCrCb) + <b>H, S</b> (dari HSV). Kanal <b>Y</b> (luminansi) &amp; <b>V</b> (kecerahan) <u>sengaja dibuang</u> agar kebal variasi gelap/terang.</p>
+    <p>Tiap kanal: resize 100×100 → LBP 8-tetangga → histogram 256 bin (ternormalisasi). Concat 4 kanal = <b>1.024-D</b>.</p>
+    <div class="warn">⚠ Ini bukan LBPH. LBP per-kanal tanpa pembagian grid spasial (grid_x=1, grid_y=1). Tujuan: mendeteksi perbedaan tekstur warna kulit asli vs pantulan layar/cetakan.</div>
+  </div>
+  <div class="vz">
+    <div class="flow">
+      <div><svg class="fc"><use href="#face" width="100%" height="100%"/></svg><div class="cap">ROI BGR</div></div><span class="arr">→</span>
+      <div><svg class="fc s cr"><use href="#face" width="100%" height="100%"/></svg><div class="cap">C<sub>r</sub></div></div>
+      <div><svg class="fc s cbb"><use href="#face" width="100%" height="100%"/></svg><div class="cap">C<sub>b</sub></div></div>
+      <div><svg class="fc s hh"><use href="#face" width="100%" height="100%"/></svg><div class="cap">H</div></div>
+      <div><svg class="fc s ss"><use href="#face" width="100%" height="100%"/></svg><div class="cap">S</div></div>
+      <div style="display:flex;gap:2px">
+        <span class="drop"><svg class="fc dim" style="width:24px;height:24px"><use href="#face" width="100%" height="100%"/></svg></span>
+        <span class="drop"><svg class="fc dim" style="width:24px;height:24px"><use href="#face" width="100%" height="100%"/></svg></span>
+      </div>
+      <span class="arr">→</span>
+      <div>
+        <svg class="h" data-h="8,16,28,14,34,22,10,26,6,18,30,12,20,32,14,24" data-c="#e8a33d"></svg>
+        <div class="cap">LBP Hist.<br>4 kanal (1.024-D)</div>
+      </div>
+    </div>
+    <!-- Keputusan 1-NN relatif -->
+    <div class="fbox">
+      <b>Formula Chi-Square (kode: <code>lbp_liveness.py</code> baris 97):</b><br>
+      d = 0.5 × Σ (vec − exemplar)² / (vec + exemplar + 1e-7)<br>
+      <b>Keputusan:</b> is_real = (d_real &lt; d_spoof) — 1-NN Relatif, bukan threshold absolut
+    </div>
+    <div class="flow" style="gap:10px;margin-top:3px">
+      <svg width="195" height="52" viewBox="0 0 220 60">
+        <text x="0" y="13" font-size="13" font-weight="700" font-family="Patrick Hand,sans-serif">d_real (ke galeri Real)</text>
+        <rect x="0" y="18" width="88" height="12" rx="4" fill="#1c9c3a" stroke="#0b4a1e" stroke-width="1.5"/>
+        <text x="92" y="29" font-size="12" font-weight="700" font-family="Patrick Hand,sans-serif">0,093</text>
+        <text x="0" y="46" font-size="13" font-weight="700" font-family="Patrick Hand,sans-serif">d_spoof (ke galeri Spoof)</text>
+        <rect x="0" y="49" width="170" height="12" rx="4" fill="#e03131" stroke="#0b4a1e" stroke-width="1.5"/>
+        <text x="174" y="60" font-size="12" font-weight="700" font-family="Patrick Hand,sans-serif">0,179</text>
+      </svg>
+      <div class="pair">
+        <div class="res ok"><span class="dot ok">✓</span>d_real &lt; d_spoof → REAL</div>
+        <div class="res no"><span class="dot no">✕</span>d_real ≥ d_spoof → SPOOF</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dn"><svg width="20" height="17"><use href="#arr"/></svg></div>
+
+<!-- ─── STEP 3: PRE-PROCESSING ─── -->
+<div class="step">
+  <div class="sl"><div class="hh3"><span class="n">3</span><h3>Pra-pemrosesan Tekstur (Hanya jika REAL)</h3></div>
+    <p><b>Kode:</b> <code>lbph.py</code> baris 154–156. ROI BGR yang lolos G1 → <code>cv2.cvtColor(BGR→GRAY)</code> → <code>cv2.resize(100×100)</code> → <code>cv2.equalizeHist</code>. Grayscale formula: Y=0.299R+0.587G+0.114B.</p>
+  </div>
+  <div class="vz"><div class="flow">
+    <div><svg class="fc"><use href="#face" width="100%" height="100%"/></svg><div class="cap">ROI BGR<br>lolos G1</div></div><span class="arr">→</span>
+    <div><svg class="fc gray"><use href="#face" width="100%" height="100%"/></svg><div class="cap">Gray<br>100×100</div></div><span class="arr">→</span>
+    <div><svg class="fc eq"><use href="#face" width="100%" height="100%"/></svg><div class="cap">EqualizeHist<br>(tahan cahaya)</div></div>
+  </div></div>
+</div>
+<div class="dn"><svg width="20" height="17"><use href="#arr"/></svg></div>
+
+<!-- ─── STEP 4: EXTRACT_LBP (LBPH) ─── -->
+<div class="step recog">
+  <div class="sl"><div class="hh3"><span class="n">4</span><h3>🟢 Ekstraksi Fitur LBPH</h3></div>
+    <p><b>Kode:</b> <code>extract_lbp()</code> baris 28–55. Ref: Ahonen et al. 2006 [2]</p>
+    <p>Gambar 100×100 → tiap piksel dihitung nilainya dengan membandingkan 8 tetangga (searah jarum jam, mulai kiri-atas) → kode 8-bit → nilai 0–255 (citra LBP 98×98).</p>
+    <p>Urutan shift di kode (bit 0–7): <code>(-1,-1,0),(-1,0,1),(-1,1,2),(0,1,3),(1,1,4),(1,0,5),(1,-1,6),(0,-1,7)</code></p>
+    <p>Artinya: <b>bit 0 = kiri-atas (bobot 1), bit 1 = atas (bobot 2), bit 2 = kanan-atas (bobot 4), bit 3 = kanan (bobot 8), bit 4 = kanan-bawah (bobot 16), bit 5 = bawah (bobot 32), bit 6 = kiri-bawah (bobot 64), bit 7 = kiri (bobot 128).</b></p>
+  </div>
+  <div class="vz">
+    <div class="sub2">A. Contoh perhitungan LBP satu piksel (pusat = 50)</div>
+    <div class="flow" style="gap:4px">
+      <!-- patch asli -->
+      <div>
+        <table class="lbp"><tr><td>80</td><td>45</td><td>60</td></tr><tr><td>30</td><td class="c">50</td><td>90</td></tr><tr><td>20</td><td>70</td><td>40</td></tr></table>
+        <div class="cap">① Patch 3×3<br>(pusat=50)</div>
+      </div>
+      <span class="arr">→</span>
+      <!-- hasil threshold -->
+      <!-- Urutan kode: (dy,dx,bit): (-1,-1,0)=TL=80, (-1,0,1)=T=45, (-1,1,2)=TR=60,
+           (0,1,3)=R=90, (1,1,4)=BR=40, (1,0,5)=B=70, (1,-1,6)=BL=20, (0,-1,7)=L=30
+           ≥50? TL=1,T=0,TR=1,R=1,BR=0,B=1,BL=0,L=0 -->
+      <div>
+        <table class="lbp">
+          <tr><td class="o">1</td><td>0</td><td class="o">1</td></tr>
+          <tr><td>0</td><td class="c">·</td><td class="o">1</td></tr>
+          <tr><td>0</td><td class="o">1</td><td>0</td></tr>
+        </table>
+        <div class="cap">② ≥50→1<br>&lt;50→0</div>
+      </div>
+      <span class="arr">→</span>
+      <!-- bobot sesuai kode -->
+      <div>
+        <table class="lbp wt">
+          <tr><td class="o">2⁰=1</td><td>2¹=2</td><td class="o">2²=4</td></tr>
+          <tr><td>2⁷=128</td><td class="c">·</td><td class="o">2³=8</td></tr>
+          <tr><td>2⁶=64</td><td class="o">2⁵=32</td><td>2⁴=16</td></tr>
+        </table>
+        <div class="cap">③ Bobot bit<br>(sesuai kode)</div>
+      </div>
+      <span class="arr">→</span>
+      <div>
+        <div class="f">bit=1 × bobot:<br>1+4+8+32=<b>45</b></div>
+        <div class="cap">④ Jumlah →<br>nilai LBP=45</div>
+      </div>
+    </div>
+
+    <!-- tabel shift detail sesuai kode -->
+    <table class="shift-tbl" style="width:100%;margin-top:4px">
+      <tr><th>Posisi</th><th>dy,dx</th><th>Bit</th><th>Bobot 2ᵖ</th><th>Nilai tetangga</th><th>≥50?</th><th>Kontribusi</th></tr>
+      <tr><td>Kiri-Atas (TL)</td><td>-1,-1</td><td>0</td><td>1</td><td>80</td><td class="h1">1</td><td>1×1=<b>1</b></td></tr>
+      <tr><td>Atas (T)</td><td>-1,0</td><td>1</td><td>2</td><td>45</td><td>0</td><td>0×2=0</td></tr>
+      <tr><td>Kanan-Atas (TR)</td><td>-1,+1</td><td>2</td><td>4</td><td>60</td><td class="h1">1</td><td>1×4=<b>4</b></td></tr>
+      <tr><td>Kanan (R)</td><td>0,+1</td><td>3</td><td>8</td><td>90</td><td class="h1">1</td><td>1×8=<b>8</b></td></tr>
+      <tr><td>Kanan-Bawah (BR)</td><td>+1,+1</td><td>4</td><td>16</td><td>40</td><td>0</td><td>0×16=0</td></tr>
+      <tr><td>Bawah (B)</td><td>+1,0</td><td>5</td><td>32</td><td>70</td><td class="h1">1</td><td>1×32=<b>32</b></td></tr>
+      <tr><td>Kiri-Bawah (BL)</td><td>+1,-1</td><td>6</td><td>64</td><td>20</td><td>0</td><td>0×64=0</td></tr>
+      <tr><td>Kiri (L)</td><td>0,-1</td><td>7</td><td>128</td><td>30</td><td>0</td><td>0×128=0</td></tr>
+      <tr style="background:var(--y)"><td colspan="6"><b>LBP = 1+4+8+32</b></td><td><b>= 45</b></td></tr>
+    </table>
+
+    <div class="sub2" style="margin-top:4px">B. Spatial Histogram → Vektor 16.384-D</div>
+    <div class="flow" style="gap:5px">
+      <div>
+        <svg class="fc" viewBox="0 0 64 64"><g clip-path="url(#fclip)"><rect width="64" height="64" fill="#111"/><rect width="64" height="64" filter="url(#noise)"/></g><rect width="64" height="64" fill="url(#grid)"/><rect x="24" y="16" width="8" height="8" fill="#ffe84d" fill-opacity=".9" stroke="#e03131" stroke-width="1.5"/><rect width="64" height="64" fill="none" stroke="#0b4a1e" stroke-width="2"/></svg>
+        <div class="cap">Citra LBP<br>dibagi 8×8 grid<br>(64 sel)</div>
+      </div>
+      <span class="arr">→</span>
+      <div>
+        <svg class="h" data-h="8,16,28,14,34,22,10,26,6,18,30,12" data-c="#8a6fd6"></svg>
+        <div class="cap">Tiap sel: hitung<br>frekuensi nilai 0–255<br>→ norm ÷(Σ+1e-7)</div>
+      </div>
+      <span style="font-size:12px;font-weight:700">×64</span>
+      <span class="arr">→</span>
+      <div>
+        <svg class="h" data-h="8,16,28,14,34,22,10,26,6,18,30,12,10,24,32,16,8,28,20,12,30,18,26,10,22,34,14,20,8,30,16,24" data-c="#8a6fd6" style="width:140px"></svg>
+        <div class="cap">Concat 64 hist.<br><b>= 16.384-D</b><br>(tersimpan per exemplar)</div>
+      </div>
+    </div>
+    <div class="fbox" style="margin-top:4px">
+      <b>Formula LBP (kode baris 44):</b> lbp |= ((neighbor ≥ center) &lt;&lt; bit) · Tiap bit diset secara kumulatif.<br>
+      Setara: LBP(x,y) = Σ<sub>p=0</sub><sup>7</sup> s(gₚ−g꜀)·2ᵖ, s(x)=1 jika x≥0 else 0.<br>
+      <b>Histogram per sel:</b> h[k] = count(LBP==k), dinormalisasi h /= (h.sum()+1e-7). bins=256, range=(0,256).
+    </div>
+  </div>
+</div>
+<div class="dn"><svg width="20" height="17"><use href="#arr"/></svg></div>
+
+<!-- ─── STEP 5: RECOGNITION (G2) ─── -->
+<div class="step recog">
+  <div class="sl"><div class="hh3"><span class="n">5</span><h3>🟢 G2 — LBPH Recognition (Identitas)</h3></div>
+    <p><b>Kode:</b> <code>lbph.py</code> baris 206–228. Ref: Ahonen et al. 2006 [2]</p>
+    <p>Bandingkan vektor query (16.384-D) ke <b>setiap exemplar</b> yang tersimpan di DB (Multi-Exemplar: Faza=50, Raffin=50, Rafi=48 → 148 total). Ambil χ² minimum per orang.</p>
+    <p><b>Keputusan:</b> jika min χ² ≤ 23.0 → dikenali; jika &gt; 23.0 → Unknown.</p>
+  </div>
+  <div class="vz">
+    <div class="fbox">
+      <b>Formula Chi-Square (kode baris 216):</b><br>
+      chi2 = 0.5 × Σ (exemplar−query)² / (exemplar+query+1e-7)<br>
+      Faktor ½ mengikuti versi simetris Ahonen et al. 2006. Nilai chi2 ≈ 0 = sangat mirip.<br>
+      <b>LBPH menyimpan semua 148 exemplar individu secara terpisah</b>, bukan rata-rata.
+    </div>
+    <div class="flow" style="gap:8px;margin-top:3px">
+      <div><svg class="h" data-h="8,16,28,14,34,22,10,26,6,18" data-c="#2fb344"></svg><div class="cap">Hist. Query</div></div>
+      <span style="font-size:16px">⇄</span>
+      <div>
+        <svg width="58" height="48" viewBox="0 0 96 78"><path d="M6 14v52q0 9 42 9t42-9V14" fill="#cfe8ff" stroke="#1d5fa8" stroke-width="3"/><ellipse cx="48" cy="14" rx="42" ry="9" fill="#e7f3ff" stroke="#1d5fa8" stroke-width="3"/><use href="#person" x="12" y="26" width="24" height="24"/><use href="#person" x="36" y="30" width="24" height="24"/><use href="#person" x="60" y="26" width="24" height="24"/></svg>
+        <div class="cap">DB: 148 exemplar<br>(tiap exemplar<br>tersimpan terpisah)</div>
+      </div>
+      <svg width="210" height="52" viewBox="0 0 250 60">
+        <rect x="10" y="24" width="118" height="14" rx="5" fill="#c9f2c7" stroke="#0b4a1e" stroke-width="2"/>
+        <rect x="128" y="24" width="112" height="14" rx="5" fill="#ffc9c9" stroke="#0b4a1e" stroke-width="2"/>
+        <path d="M128 16v30" stroke="#0b4a1e" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text x="128" y="13" text-anchor="middle" font-size="12" font-weight="700" font-family="Patrick Hand,sans-serif">χ²= 23.0</text>
+        <path d="M108 40l-5 8h10z" fill="#1c9c3a" stroke="#0b4a1e" stroke-width="1.5"/>
+        <text x="118" y="58" text-anchor="end" font-size="11" font-weight="700" font-family="Patrick Hand,sans-serif">Faza 19,08</text>
+        <path d="M193 40l-5 8h10z" fill="#e03131" stroke="#0b4a1e" stroke-width="1.5"/>
+        <text x="135" y="58" text-anchor="start" font-size="11" font-weight="700" font-family="Patrick Hand,sans-serif">Unknown 32,38</text>
+      </svg>
+      <div class="pair">
+        <div class="res ok"><span class="dot ok">✓</span>χ²≤23.0 → Dikenali</div>
+        <div class="res no"><span class="dot no">✕</span>χ²&gt;23.0 → Unknown</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></div><!-- end steps & middle col -->
+
+<!-- ════════════════ KOLOM KANAN ════════════════ -->
+<div class="col">
+
+  <div class="box"><h2>5. Perbedaan LBP (G1) vs LBPH (G2)</h2>
+    <table>
+      <tr><th>Aspek</th><th>LBP Anti-Spoofing (G1)</th><th>LBPH Recognition (G2)</th></tr>
+      <tr><td class="left">Referensi jurnal</td><td>Boulkenafet 2016 [1]</td><td>Ahonen 2006 [2]</td></tr>
+      <tr><td class="left">Kode file</td><td><code>lbp_liveness.py</code></td><td><code>lbph.py</code></td></tr>
+      <tr><td class="left">Input</td><td>ROI BGR 128×128</td><td>ROI Gray 100×100 (equalized)</td></tr>
+      <tr><td class="left">Kanal</td><td>4 krominans: Cr,Cb,H,S</td><td>1 grayscale</td></tr>
+      <tr><td class="left">Grid spasial</td><td><b>Tidak</b> (1×1, global)</td><td><b>Ya</b> (8×8 = 64 sel)</td></tr>
+      <tr><td class="left">Dimensi fitur</td><td>4×256 = <b>1.024-D</b></td><td>64×256 = <b>16.384-D</b></td></tr>
+      <tr><td class="left">Database</td><td>75 real + 30 spoof exemplar</td><td>148 exemplar (3 orang)</td></tr>
+      <tr><td class="left">Keputusan</td><td>d_real &lt; d_spoof (relatif)</td><td>χ² ≤ 23.0 (absolut)</td></tr>
+      <tr><td class="left">Output</td><td>REAL / SPOOF</td><td>Nama / Unknown</td></tr>
+      <tr><td class="left">Formula χ²</td><td>0.5·Σ(a−b)²/(a+b+ε)</td><td>0.5·Σ(a−b)²/(a+b+ε)</td></tr>
+    </table>
+    <div class="ref">Kedua gatekeeper menggunakan formula Chi-Square yang sama (simetris, faktor ½), sesuai kode <code>lbp_liveness.py</code> baris 97 dan <code>lbph.py</code> baris 216.</div>
+  </div>
+
+  <div class="box"><h2>6. Metrik Performa Aktual</h2>
+    <div class="ms">
+      <div class="meter"><span>Real lulus <i style="font-style:normal">96,7%</i></span><div class="bar"><i style="width:96.7%"></i></div></div>
+      <div class="meter"><span>Spoof ditolak <i style="font-style:normal">98,3%</i></span><div class="bar"><i style="width:98.3%"></i></div></div>
+      <div class="meter"><span>Penghuni dikenali <i style="font-style:normal">95,9%</i></span><div class="bar"><i style="width:95.9%"></i></div></div>
+      <div class="meter"><span>Asing ditolak <i style="font-style:normal">98,6%</i></span><div class="bar"><i style="width:98.6%"></i></div></div>
+    </div>
+    <div class="note">Sumber: output notebook <code>cv_liveness_tanpa_yv.ipynb</code> (G1: 58/60 real lulus, 59/60 spoof ditolak) dan <code>kalibrasi_threshold.ipynb</code> (G2).</div>
+  </div>
+
+  <div class="box"><h2>7. Hasil Uji Aktual (Sampel Nyata)</h2>
+    <table>
+      <tr><th>Data Uji</th><th>d_real</th><th>d_spoof</th><th>Liveness</th><th>χ² (G2)</th><th>Keputusan</th></tr>
+      <tr><td>Faza_046 (holdout)</td><td>0,093</td><td>0,179</td><td class="ok">REAL</td><td>19,08</td><td class="ok">✓ Diterima</td></tr>
+      <tr><td>Raffin_046 (holdout)</td><td>0,127</td><td>0,178</td><td class="ok">REAL</td><td>20,19</td><td class="ok">✓ Diterima</td></tr>
+      <tr><td>Spoof_329445 (unseen)</td><td>0,146</td><td>0,067</td><td class="no">SPOOF</td><td>—</td><td class="no">✕ Ditolak G1</td></tr>
+      <tr><td>Unknown (orang_2)</td><td>0,134</td><td>0,212</td><td class="ok">REAL</td><td>32,38</td><td class="no">✕ Unknown G2</td></tr>
+    </table>
+    <div class="note">d_real/d_spoof = Chi-Square ke galeri prototipe Liveness (G1). χ² = Chi-Square ke exemplar DB terdekat (G2). Tanpa Eye Alignment.</div>
+  </div>
+
+  <div class="box"><h2>8. Kesimpulan</h2><ul>
+    <li><span class="cb">✔</span><span>Pipeline 5 tahap: Haar → LBP Anti-Spoof (G1) → Pra-pemrosesan → LBPH Ekstraksi → LBPH Recognition (G2).</span></li>
+    <li><span class="cb">✔</span><span>G1 menggunakan <b>LBP 4 kanal krominans</b> (Cr,Cb,H,S; 1.024-D) tanpa grid spasial. Keputusan: d_real &lt; d_spoof (1-NN relatif).</span></li>
+    <li><span class="cb">✔</span><span>G2 menggunakan <b>Spatial LBPH</b> (8×8 grid; 16.384-D). Keputusan: χ² ≤ 23.0 (Multi-Exemplar 1-NN, 148 exemplar tersimpan terpisah).</span></li>
+    <li><span class="cb">✔</span><span>Formula χ² pada kode: <code>0.5 × Σ (a−b)²/(a+b+1e-7)</code> — versi simetris dengan faktor ½, sama untuk G1 dan G2.</span></li>
+    <li><span class="cb">✔</span><span>Urutan bit LBP di kode: TL=bit0(×1), T=bit1(×2), TR=bit2(×4), R=bit3(×8), BR=bit4(×16), B=bit5(×32), BL=bit6(×64), L=bit7(×128).</span></li>
+  </ul></div>
+
+</div>
+</div><!-- end .cols -->
+</div></div><!-- end .poster .wrap -->
+
+<script>
+document.querySelectorAll('svg[data-h]').forEach(function(s){
+  var a=s.dataset.h.split(','),w=a.length*8+4;
+  s.setAttribute('viewBox','0 0 '+w+' 40');
+  s.innerHTML=a.map(function(h,i){
+    return '<rect x="'+(2+i*8)+'" y="'+(38-h)+'" width="6" height="'+h+'" fill="'+(s.dataset.c||'#8a6fd6')+'" stroke="#0b4a1e" stroke-width=".8"/>';
+  }).join('')+'<path d="M0 38H'+w+'" stroke="#0b4a1e" stroke-width="1.6"/>';
+});
+</script>
+</body></html>

@@ -66,10 +66,12 @@ def check_liveness(face_bgr, real_mat=None, spoof_mat=None, threshold: float = N
 
     # --- Tahap 2: Ekstraksi LBP pada 4 kanal krominan (Cr, Cb, H, S) ---
     # Kanal luminansi (Y, V) dibuang agar kebal variasi gelap/terang
+    # Konvensi bobot searah jarum jam mulai Kiri-Atas (TL) sebagai MSB:
+    # TL=128, T=64, TR=32, R=16, BR=8, B=4, BL=2, L=1
     shifts = [
-        (-1, -1, 0), (-1, 0, 1), (-1, 1, 2),
-        (0,  1, 3),  (1,  1, 4), (1,  0, 5),
-        (1, -1, 6),  (0, -1, 7),
+        (-1, -1, 7), (-1, 0, 6), (-1, 1, 5),
+        (0,  1, 4),  (1,  1, 3), (1,  0, 2),
+        (1, -1, 1),  (0, -1, 0),
     ]
     channels = [ycrcb[:, :, 1], ycrcb[:, :, 2], hsv[:, :, 0], hsv[:, :, 1]]
     hists = []

@@ -22,8 +22,7 @@ def build_lbph_dataset(dataset_dir: str = ".", output_file: str = "api_data/face
         raise RuntimeError(f"Gagal memuat Haar Cascade dari: {xml_path}")
 
     db = {}
-    color_samples = []
-    EXCLUDE = ["spoof", "dataset_unknown", "__pycache__", ".ipynb_checkpoints", "models", "mobilefacenet", "fas", "api_data", "core", "routes"]
+    EXCLUDE = ["spoof", "spoof baru", "dataset baru", "dataset_unknown", "testing", "__pycache__", ".ipynb_checkpoints", "models", "mobilefacenet", "fas", "api_data", "core", "routes"]
 
     for folder in sorted(glob.glob(f"{dataset_dir}/*")):
         if not os.path.isdir(folder):
@@ -69,12 +68,6 @@ def build_lbph_dataset(dataset_dir: str = ".", output_file: str = "api_data/face
             features = extract_lbp(equalized)
             histograms.append(features)
 
-            # Ekstrak Color-LBP Cr+Cb untuk Liveness Prototype (Boulkenafet et al., IEEE TIFS 2016)
-            ycrcb = cv2.cvtColor(face_crop, cv2.COLOR_BGR2YCrCb)
-            h_cr = extract_lbp(ycrcb[:, :, 1], grid_x=1, grid_y=1)
-            h_cb = extract_lbp(ycrcb[:, :, 2], grid_x=1, grid_y=1)
-            color_samples.append(np.concatenate([h_cr, h_cb]))
-
         if histograms:
             # 1. Simpan K=25 exemplar nyata untuk pencocokan Multi-Exemplar 1-NN
             num_ex = min(25, len(histograms))
@@ -101,12 +94,7 @@ def build_lbph_dataset(dataset_dir: str = ".", output_file: str = "api_data/face
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(db, f)
 
-    if color_samples:
-        color_proto = np.mean(color_samples, axis=0).tolist()
-        proto_file = os.path.join(os.path.dirname(output_file), "color_lbp_proto.json")
-        with open(proto_file, "w", encoding="utf-8") as f:
-            json.dump({"proto": color_proto, "dim": len(color_proto), "count": len(color_samples)}, f)
-        print(f"Prototipe Color-LBP Liveness disimpan di {proto_file} ({len(color_samples)} sampel).")
+    # Catatan: prototipe Color-LBP Liveness 4-kanal (1024-D) dikelola terpisah oleh rebuild_color_lbp_proto.py
 
     print(f"\nSelesai! Database LBPH Haar Cascade disimpan di {output_file} ({len(db)} profil).")
 

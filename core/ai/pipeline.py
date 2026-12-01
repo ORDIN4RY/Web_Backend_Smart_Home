@@ -2,7 +2,7 @@
 core/ai/pipeline.py — Pipeline pengenalan wajah Sistem Cerdas end-to-end.
 
 Sistem Cerdas (Deep Learning):
-  Alur: YuNet (deteksi) → MiniFASNet (liveness) + Color-LBP Guard → SFace (embedding) → Cosine similarity
+  Alur: YuNet (deteksi) → MiniFASNet (liveness) → SFace (embedding) → Cosine similarity
 
 Ekspor:
   recognize_frame_ai(frame, ...)       — jalankan pipeline AI pada satu frame BGR (dipakai live camera & upload)
@@ -12,12 +12,6 @@ Ekspor:
 import cv2
 import numpy as np
 
-from core.cv.lbp_liveness import (
-    check_liveness,
-    COLOR_LBP_REAL,
-    COLOR_LBP_SPOOF,
-    COLOR_LBP_THRESH,
-)
 from core.ai.recognizer import Recognizer
 
 
@@ -27,9 +21,6 @@ def recognize_frame_ai(
     recognizer,
     fas,
     store,
-    real_mat=None,
-    spoof_mat=None,
-    lbp_thresh: float = COLOR_LBP_THRESH,
 ) -> dict:
     """
     Jalankan pipeline AI lengkap pada satu frame BGR (dipakai bersama oleh
@@ -47,11 +38,6 @@ def recognize_frame_ai(
           granted       : bool
           catatan       : str
     """
-    if real_mat is None:
-        real_mat = COLOR_LBP_REAL
-    if spoof_mat is None:
-        spoof_mat = COLOR_LBP_SPOOF
-
     details = detector.detect_detailed(frame)
     accepted = [d for d in details if d["accepted"]]
 
@@ -86,7 +72,7 @@ def recognize_frame_ai(
         result["catatan"] = f"wajah terdeteksi, model belum dimuat: {recognizer.reason}"
         return result
 
-    # --- Liveness Layer 1: MiniFASNet (Deep Learning) ---
+    # --- Liveness: MiniFASNet (Deep Learning) ---
     is_real, liveness_score = True, 1.0
     catatan_spoof = "DITOLAK: spoof / wajah palsu terdeteksi"
     if fas.ready:
@@ -94,25 +80,6 @@ def recognize_frame_ai(
         is_real = bool(is_real and liveness_score >= store.fas_threshold())
         if not is_real:
             catatan_spoof = f"DITOLAK: spoof / foto layar terdeteksi (skor real: {liveness_score:.2f})"
-
-    # --- Liveness Layer 2: Color-LBP Guard (CV Klasik — tangkal layar OLED/AMOLED) ---
-    if is_real:
-        bx, by, bw, bh = box0
-        patch_crop = frame[
-            max(0, by):min(frame.shape[0], by + bh),
-            max(0, bx):min(frame.shape[1], bx + bw),
-        ]
-        if patch_crop.size > 0:
-            is_real_clbp, clbp_score, chi2_live, *_ = check_liveness(
-                patch_crop, real_mat, spoof_mat, threshold=lbp_thresh
-            )
-            if not is_real_clbp:
-                is_real = False
-                liveness_score = round(float(clbp_score), 3)
-                catatan_spoof = (
-                    f"DITOLAK: spoof layar HP/cetak terdeteksi via Color-LBP 1-NN "
-                    f"(χ² Real: {chi2_live:.3f})"
-                )
 
     result["liveness"] = is_real
     result["liveness_skor"] = round(float(liveness_score), 3)
@@ -163,9 +130,6 @@ def recognize_ai(
     recognizer,
     fas,
     store,
-    real_mat=None,
-    spoof_mat=None,
-    lbp_thresh: float = COLOR_LBP_THRESH,
 ) -> tuple:
     """
     Pipeline pengenalan wajah upload mobile (/api/recognize mode="ai").
@@ -188,7 +152,6 @@ def recognize_ai(
 
         res = recognize_frame_ai(
             frame, detector, recognizer, fas, store,
-            real_mat=real_mat, spoof_mat=spoof_mat, lbp_thresh=lbp_thresh,
         )
 
         status = res["status"]

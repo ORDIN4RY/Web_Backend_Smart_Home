@@ -213,9 +213,6 @@ class Engine:
                 recognizer=self.recognizer,
                 fas=self.fas,
                 store=self.store,
-                real_mat=self._clbp_real,
-                spoof_mat=self._clbp_spoof,
-                lbp_thresh=self._clbp_thresh,
             )
         except Exception as exc:
             self._set_last({"waktu": _now_iso(), "catatan": f"deteksi gagal: {exc}"})
@@ -406,9 +403,6 @@ class Engine:
             recognizer=self.recognizer,
             fas=self.fas,
             store=self.store,
-            real_mat=self._clbp_real,
-            spoof_mat=self._clbp_spoof,
-            lbp_thresh=self._clbp_thresh,
         )
 
     # ------------------------------------------------------------------
